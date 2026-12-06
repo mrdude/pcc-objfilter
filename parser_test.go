@@ -3,7 +3,7 @@ package objfilter
 import "testing"
 
 func TestParseQuery(t *testing.T) {
-	pq, err := ParseQuery(`true AND field = 42 AND ((msg ~= "message") AND (NOT field2 == 42))
+	pq, err := ParseQuery(`true AND field <= 42 AND ((msg ~= "message") AND (NOT field2 == 42))
 `)
 	if err != nil {
 		t.Fatal(err)

@@ -67,20 +67,36 @@ func evaluate(expr expression, obj Object) (result bool) {
 }
 
 type Value struct {
+	// must be of one of the following types:
+	// - string
+	// - int, int8, int16, in32, int64
 	V  any
 	Ok bool
 }
 
 func evalOperator(op1, op2 Value, operator comparisonOp) bool {
+	// compare
+	cmp, ok := compareValues(op1, op2)
+	if !ok {
+		return false
+	}
+
+	// apply operator
 	switch operator.Canonicalize() {
 	case equalsOp:
 		fallthrough
 	case altEqualsOp:
-		// TODO do type coercion
-		return op1.V == op2.V
+		return cmp == 0
 	case notEqualsOp:
-		// TODO do type coercion
-		return op1.V != op2.V
+		return cmp != 0
+	case gtOp:
+		return cmp > 0
+	case gteOp:
+		return cmp >= 0
+	case ltOp:
+		return cmp < 0
+	case lteOp:
+		return cmp <= 0
 	case regexMatchOp:
 		panic(errors.New("this shouldn't be executed -- there is a separate expression for regexes"))
 	default:

@@ -112,6 +112,10 @@ const (
 	equalsOp     comparisonOp = "="
 	altEqualsOp  comparisonOp = "=="
 	notEqualsOp  comparisonOp = "!="
+	gtOp         comparisonOp = ">"
+	gteOp        comparisonOp = ">="
+	ltOp         comparisonOp = "<"
+	lteOp        comparisonOp = "<="
 	regexMatchOp comparisonOp = "~="
 )
 
@@ -122,6 +126,14 @@ func (op comparisonOp) IsValid() bool {
 	case altEqualsOp:
 		fallthrough
 	case notEqualsOp:
+		fallthrough
+	case gtOp:
+		fallthrough
+	case gteOp:
+		fallthrough
+	case ltOp:
+		fallthrough
+	case lteOp:
 		fallthrough
 	case regexMatchOp:
 		return true
