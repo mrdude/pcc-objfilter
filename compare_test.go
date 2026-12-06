@@ -3,6 +3,7 @@ package objfilter
 import (
 	"fmt"
 	"testing"
+	"time"
 )
 
 func TestCompare(t *testing.T) {
@@ -10,6 +11,11 @@ func TestCompare(t *testing.T) {
 		V1, V2   any
 		Expected int
 		Ok       bool
+	}
+
+	ts, err := time.Parse(time.RFC3339Nano, "2026-12-06T00:05:00.000000Z")
+	if err != nil {
+		t.Fatal(err)
 	}
 
 	cases := []*TestCase{
@@ -31,10 +37,28 @@ func TestCompare(t *testing.T) {
 			Expected: 0,
 			Ok:       false,
 		},
+		{
+			V1:       time.Now().UTC(),
+			V2:       time.Now().UTC().Add(5 * time.Minute),
+			Expected: -1,
+			Ok:       true,
+		},
+		{
+			V1:       0,
+			V2:       time.Now().UTC(),
+			Expected: -1,
+			Ok:       true,
+		},
+		{
+			V1:       "2026-12-06T00:00:00.000000Z",
+			V2:       ts,
+			Expected: -1,
+			Ok:       true,
+		},
 	}
 
-	for _, tc := range cases {
-		name := fmt.Sprintf("compare(%v,%v)", stringifyValue(tc.V1), stringifyValue(tc.V2))
+	for idx, tc := range cases {
+		name := fmt.Sprintf("%d.compare(%v,%v)", idx, stringifyValue(tc.V1), stringifyValue(tc.V2))
 		t.Run(name, func(t *testing.T) {
 			var (
 				v1 = Value{V: tc.V1, Ok: true}
@@ -59,6 +83,8 @@ func stringifyValue(v any) string {
 		return fmt.Sprintf(`\"%s\"`, vv)
 	case int:
 		return fmt.Sprintf("%d", vv)
+	case time.Time:
+		return vv.Format(time.RFC3339Nano)
 	default:
 		return "unknown"
 	}

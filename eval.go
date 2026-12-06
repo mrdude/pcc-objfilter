@@ -70,6 +70,7 @@ type Value struct {
 	// must be of one of the following types:
 	// - string
 	// - int, int8, int16, in32, int64
+	// - time.Time, *time.Time
 	V  any
 	Ok bool
 }
