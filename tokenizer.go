@@ -155,7 +155,7 @@ func tokenizerBase(l *tokenizer) tokenizerFn {
 
 		// tokenize operator
 		return tokenizerOperator
-	case (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || ch == '@' || ch == '_':
+	case isIdentifier(ch, true):
 		return tokenizerIdentifier
 	case ch >= '0' && ch <= '9':
 		return tokenizerInteger
@@ -170,7 +170,7 @@ func tokenizerIdentifier(l *tokenizer) tokenizerFn {
 	ch, ok := l.next()
 
 	if ok {
-		if (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch >= '0' && ch <= '9') || ch == '@' || ch == '_' {
+		if isIdentifier(ch, false) {
 			return tokenizerIdentifier
 		}
 	}
